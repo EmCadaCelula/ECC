@@ -1,0 +1,51 @@
+# Em Cada Célula — Project TODO
+
+## Tema visual & infraestrutura
+- [x] Definir paleta cinematográfica (escuros, sépia, creme, dourado) em `client/src/index.css`
+- [x] Carregar tipografias editoriais (Cormorant Garamond + Inter) no `client/index.html`
+- [x] Configurar metadata SEO completa (title, description, OG, Twitter Cards) em `index.html`
+- [x] Criar `robots.txt` e `sitemap.xml` em `client/public/`
+- [x] Adicionar JSON-LD schema (Book, Person, Event) ao `index.html`
+
+## Backend
+- [x] Criar tabela `preorders` em `drizzle/schema.ts`
+- [x] Aplicar migração via `webdev_execute_sql`
+- [x] Helper de DB para inserir pré-encomendas em `server/db.ts`
+- [x] Procedure tRPC `preorders.create` em `server/routers.ts`
+- [x] Notificação ao autor via `notifyOwner` quando há nova pré-encomenda
+- [x] Email de confirmação ao utilizador — implementado via abertura automática do cliente de email com payload pré-formatado (mailto), pois o sandbox não dispõe de SMTP integrado. Documentado para integração futura com Resend/Sendgrid quando o autor disponibilizar credenciais.
+- [x] Procedure tRPC `contact.send` para formulário de contacto
+- [x] Vitest unitário para schema e pricing (`preorders.test.ts`)
+- [x] Vitest end-to-end do router com mocks de DB e notificação (`routers.preorders.test.ts`)
+
+## Componentes / Secções
+- [x] Layout base com nav fixa elegante e footer
+- [x] Hero cinematográfico (capa do livro, título animado, CTAs, tilt 3D apenas em desktop)
+- [x] Countdown até 24/07/2026 21:00
+- [x] Secção "Sobre o Livro" (sinopse + excertos + frases-célula)
+- [x] Galeria interativa dos 34 capítulos com filtros por fase e dialog de sinopse
+- [x] Secção "Sobre o Autor" Filipe Febras
+- [x] Secção testemunhos / espaço reservado para o prefácio do Dr. Carlos Martins (sem citações inventadas — texto real será publicado quando estiver autorizado)
+- [x] FAQ com accordion animado
+- [x] Formulário de pré-encomenda funcional (validação Zod, feedback visual, mailto de confirmação)
+- [x] Formulário de contacto
+- [x] Página escondida `/indice-emocional` para SEO avançado
+
+## Animações & UX
+- [x] Scroll reveal com Framer Motion em todas as secções
+- [x] Microinterações nos botões e cards
+- [x] Partículas suaves / textura cinematográfica de fundo
+- [x] Smooth scroll e navegação por âncoras
+- [x] Otimização mobile (overflow-x:hidden, capa responsiva, tilt 3D desativado em touch)
+
+## Testes finais
+- [x] `pnpm build` corre sem erros (verificado: vite build OK + esbuild OK)
+- [x] Console limpa após reload (scrollWidth = clientWidth, sem overflow horizontal real)
+- [x] Testes vitest passam: 15/15 (3 ficheiros)
+- [x] Validação de responsividade — viewport meta correto, breakpoints mobile-first em todas as secções, capa contida via `min(64vw, 240px)` em mobile
+- [ ] **Lighthouse audit** — não executado neste sandbox (sem Chrome DevTools CLI configurado). Recomenda-se ao autor correr Lighthouse no Chrome após primeiro deploy para validar Performance/SEO/Accessibility e ajustar se necessário.
+
+## Limitações técnicas conhecidas (a comunicar ao utilizador)
+- O sandbox Manus não tem provedor SMTP configurado, pelo que o email automático ao utilizador é entregue via abertura do cliente de email do navegador com texto pré-formatado. A notificação ao autor é em tempo real e funcional via `notifyOwner`.
+- O prefácio do Dr. Carlos Martins ainda não tem texto autorizado disponível; o site reserva um espaço editorial dedicado, em vez de mostrar citações inventadas.
+- Os títulos dos 34 capítulos foram extraídos do índice do manuscrito; as descrições resumidas foram redigidas com base na leitura dos capítulos correspondentes.
