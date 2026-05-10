@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: "Como faço o pagamento?",
-    a: "Por MBWay para 919678615, usando o teu email como referência, ou por transferência bancária para PT50 3560 0019 0018 0062 1338. Após o pagamento, envia o comprovativo para emcadacelula@gmail.com.",
+    a: "O pagamento é imediato e seguro via Stripe. Aceitamos cartão de crédito/débito (Visa, Mastercard, American Express) e Multibanco (referência paga numa caixa multibanco ou homebanking). Recebes recibo automaticamente no email. Se preferires MBWay ou transferência, escreve para emcadacelula@gmail.com.",
   },
   {
     q: "Quanto custa o envio?",

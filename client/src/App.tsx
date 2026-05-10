@@ -6,12 +6,16 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import IndiceEmocional from "./pages/IndiceEmocional";
+import PagamentoCancelado from "./pages/PagamentoCancelado";
+import PagamentoSucesso from "./pages/PagamentoSucesso";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/indice-emocional"} component={IndiceEmocional} />
+      <Route path={"/pagamento/sucesso"} component={PagamentoSucesso} />
+      <Route path={"/pagamento/cancelado"} component={PagamentoCancelado} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

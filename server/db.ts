@@ -90,11 +90,53 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-export async function insertPreorder(data: InsertPreorder) {
+export async function insertPreorder(data: InsertPreorder): Promise<number> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
-  const result = await db.insert(preorders).values(data);
-  return result;
+  const [result] = await db.insert(preorders).values(data);
+  // mysql2 returns ResultSetHeader with insertId
+  return (result as unknown as { insertId: number }).insertId;
+}
+
+export async function getPreorderById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(preorders).where(eq(preorders.id, id)).limit(1);
+  return rows[0];
+}
+
+export async function getPreorderByStripeSession(sessionId: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(preorders).where(eq(preorders.stripeSessionId, sessionId)).limit(1);
+  return rows[0];
+}
+
+export async function attachStripeSessionToPreorder(
+  preorderId: number,
+  sessionId: string,
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(preorders).set({ stripeSessionId: sessionId }).where(eq(preorders.id, preorderId));
+}
+
+export async function markPreorderPaid(
+  sessionId: string,
+  paymentIntentId: string | null,
+  paymentStatus: string,
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db
+    .update(preorders)
+    .set({
+      status: "confirmed",
+      paymentStatus,
+      stripePaymentIntentId: paymentIntentId,
+      paidAt: new Date(),
+    })
+    .where(eq(preorders.stripeSessionId, sessionId));
 }
 
 export async function listPreorders(limit = 100) {

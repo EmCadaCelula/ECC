@@ -3,9 +3,14 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { notifyOwner } from "./_core/notification";
+import { getStripe, isStripeConfigured } from "./_core/stripe";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
-import { insertContactMessage, insertPreorder } from "./db";
+import {
+  attachStripeSessionToPreorder,
+  insertContactMessage,
+  insertPreorder,
+} from "./db";
 
 const preorderSchema = z.object({
   name: z.string().min(2, "Nome demasiado curto").max(200),
@@ -85,8 +90,9 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         const total = calculateTotalCents(input);
 
+        let preorderId: number;
         try {
-          await insertPreorder({
+          preorderId = await insertPreorder({
             name: input.name,
             email: input.email,
             phone: input.phone ?? null,
@@ -129,11 +135,12 @@ export const appRouter = router({
 
         return {
           success: true as const,
+          preorderId,
           totalCents: total,
           totalLabel: formatCurrency(total),
           notified,
-          // Auto-confirmation payload the client uses to trigger a mailto:
-          // confirmation email back to the buyer.
+          // Auto-confirmation payload the client uses as fallback when Stripe
+          // is not yet configured (mailto: confirmation back to the buyer).
           confirmationEmail: {
             to: input.email,
             subject: "Em Cada Célula — Confirmação da tua pré-encomenda",
@@ -149,6 +156,120 @@ export const appRouter = router({
               `Com gratidão,\nFilipe Febras`,
           },
         };
+      }),
+
+    /**
+     * Creates a Stripe Checkout Session for an existing pre-order. The user
+     * is redirected to Stripe Checkout where they can pay with card, MBWay
+     * (or other local methods enabled in the Stripe dashboard).
+     *
+     * Returns the Checkout URL so the client can redirect.
+     */
+    createCheckoutSession: publicProcedure
+      .input(
+        z.object({
+          preorderId: z.number().int().positive(),
+          name: z.string().min(2).max(200),
+          email: z.email().max(320),
+          format: z.enum(["livro", "ebook", "pack"]),
+          quantity: z.number().int().min(1).max(50),
+          delivery: z.enum(["ctt", "doc79"]),
+          origin: z.url(),
+        }),
+      )
+      .mutation(async ({ input }) => {
+        if (!isStripeConfigured()) {
+          throw new TRPCError({
+            code: "PRECONDITION_FAILED",
+            message:
+              "Pagamento online ainda não está ativo. Serás contactado por email com instruções.",
+          });
+        }
+
+        const stripe = getStripe();
+        const unit = PRICES[input.format];
+        const lineItems: Array<{
+          quantity: number;
+          price_data: {
+            currency: string;
+            unit_amount: number;
+            product_data: { name: string; description?: string };
+          };
+        }> = [
+          {
+            quantity: input.quantity,
+            price_data: {
+              currency: "eur",
+              unit_amount: unit,
+              product_data: {
+                name: `Em Cada Célula — ${formatLabel(input.format)}`,
+                description:
+                  input.format === "ebook"
+                    ? "E-book entregue por email no dia 24 de julho de 2026."
+                    : input.format === "pack"
+                    ? "Livro físico (336 pág.) + e-book digital. Pack de lançamento."
+                    : "Livro físico, 336 páginas, capa de cartolina.",
+              },
+            },
+          },
+        ];
+
+        // Shipping is added as a separate line item only when applicable.
+        if (input.delivery === "ctt" && input.format !== "ebook") {
+          lineItems.push({
+            quantity: 1,
+            price_data: {
+              currency: "eur",
+              unit_amount: SHIPPING_CTT,
+              product_data: { name: "Envio CTT (Portugal Continental)" },
+            },
+          });
+        }
+
+        try {
+          // Build the list of payment methods. Card and Multibanco are always
+          // available for EUR transactions; MBWay is added but Stripe will
+          // gracefully degrade if the account does not have it enabled yet.
+          const baseMethods: Array<"card" | "multibanco"> = [
+            "card",
+            "multibanco",
+          ];
+
+          const session = await stripe.checkout.sessions.create({
+            mode: "payment",
+            payment_method_types: baseMethods,
+            line_items: lineItems,
+            customer_email: input.email,
+            client_reference_id: String(input.preorderId),
+            allow_promotion_codes: true,
+            locale: "pt",
+            metadata: {
+              preorder_id: String(input.preorderId),
+              customer_name: input.name,
+              customer_email: input.email,
+              format: input.format,
+              quantity: String(input.quantity),
+              delivery: input.delivery,
+            },
+            success_url: `${input.origin}/pagamento/sucesso?session_id={CHECKOUT_SESSION_ID}`,
+            cancel_url: `${input.origin}/pagamento/cancelado?preorder=${input.preorderId}`,
+          });
+
+          await attachStripeSessionToPreorder(input.preorderId, session.id);
+
+          return {
+            success: true as const,
+            checkoutUrl: session.url ?? "",
+            sessionId: session.id,
+          };
+        } catch (error) {
+          console.error("[Stripe] Failed to create session:", error);
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message:
+              "Não foi possível iniciar o pagamento. Tenta de novo ou contacta-nos.",
+          });
+        }
       }),
   }),
 

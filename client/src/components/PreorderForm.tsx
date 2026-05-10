@@ -32,7 +32,8 @@ export default function PreorderForm() {
   const [delivery, setDelivery] = useState<(typeof DELIVERIES)[number]["id"]>("ctt");
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
-  const [submitted, setSubmitted] = useState<{ totalLabel: string } | null>(null);
+  const [submitted, setSubmitted] = useState<{ totalLabel: string; preorderId: number } | null>(null);
+  const [redirectingToStripe, setRedirectingToStripe] = useState(false);
 
   const total = useMemo(() => {
     const fmt = FORMATS.find(f => f.id === format)!;
@@ -42,25 +43,68 @@ export default function PreorderForm() {
     return subtotal + shipping;
   }, [format, quantity, delivery]);
 
+  const checkout = trpc.preorders.createCheckoutSession.useMutation({
+    onSuccess: data => {
+      if (data.checkoutUrl) {
+        toast.info("A redirecionar para o pagamento seguro...");
+        // Redirect to Stripe Checkout (same window so the success_url returns
+        // the user back to our site).
+        window.location.href = data.checkoutUrl;
+      } else {
+        setRedirectingToStripe(false);
+        toast.error("Não foi possível iniciar o pagamento. Tenta novamente.");
+      }
+    },
+    onError: err => {
+      setRedirectingToStripe(false);
+      // Stripe not configured — fall back to mailto confirmation flow.
+      const message = err.message || "";
+      if (message.includes("ainda não está ativo")) {
+        toast.warning(
+          "Pagamento online ainda não está ativo — vais receber instruções por email.",
+        );
+      } else {
+        toast.error(message || "Erro a iniciar o pagamento.");
+      }
+    },
+  });
+
   const create = trpc.preorders.create.useMutation({
     onSuccess: data => {
-      toast.success("Pré-encomenda registada. Verifica o teu email.");
-      setSubmitted({ totalLabel: data.totalLabel });
+      toast.success("Pré-encomenda registada. A preparar pagamento seguro...");
+      setSubmitted({ totalLabel: data.totalLabel, preorderId: data.preorderId });
 
-      // Trigger user-side mailto confirmation (works with the user's mail client).
-      // This serves as the automatic confirmation back to the buyer described
-      // in the requirements.
-      const mailto = `mailto:${BOOK.payment.email}?subject=${encodeURIComponent(
-        data.confirmationEmail.subject,
-      )}&cc=${encodeURIComponent(email)}&body=${encodeURIComponent(
-        data.confirmationEmail.body,
-      )}`;
-      // Open in new tab so the page state is preserved
-      const w = window.open(mailto, "_blank");
-      if (!w) {
-        // Fallback: copy to clipboard
-        navigator.clipboard?.writeText(data.confirmationEmail.body).catch(() => {});
-      }
+      // Try to start Stripe Checkout immediately. If Stripe isn't configured
+      // the mutation will throw PRECONDITION_FAILED and we fall back to mailto.
+      setRedirectingToStripe(true);
+      checkout.mutate(
+        {
+          preorderId: data.preorderId,
+          name: name.trim(),
+          email: email.trim(),
+          format,
+          quantity,
+          delivery,
+          origin: window.location.origin,
+        },
+        {
+          onError: () => {
+            // Stripe failed/not configured — fall back to mailto confirmation
+            // so the buyer still gets a confirmation in their mailbox.
+            const mailto = `mailto:${BOOK.payment.email}?subject=${encodeURIComponent(
+              data.confirmationEmail.subject,
+            )}&cc=${encodeURIComponent(email)}&body=${encodeURIComponent(
+              data.confirmationEmail.body,
+            )}`;
+            const w = window.open(mailto, "_blank");
+            if (!w) {
+              navigator.clipboard
+                ?.writeText(data.confirmationEmail.body)
+                .catch(() => {});
+            }
+          },
+        },
+      );
     },
     onError: err => {
       toast.error(err.message || "Erro a registar a pré-encomenda.");
@@ -350,7 +394,7 @@ export default function PreorderForm() {
 
               <button
                 type="submit"
-                disabled={create.isPending}
+                disabled={create.isPending || redirectingToStripe}
                 className="mt-6 w-full flex items-center justify-center gap-2 bg-gold hover:bg-gold-soft text-ink-deep font-medium tracking-wider uppercase text-sm py-4 rounded-sm transition-all glow-gold disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {create.isPending ? (
@@ -358,17 +402,22 @@ export default function PreorderForm() {
                     <Loader2 className="animate-spin" size={16} />
                     A registar...
                   </>
+                ) : redirectingToStripe ? (
+                  <>
+                    <Loader2 className="animate-spin" size={16} />
+                    A abrir pagamento seguro...
+                  </>
                 ) : (
                   <>
                     <BookOpen size={16} />
-                    Pré-encomendar
+                    Pagar e pré-encomendar
                   </>
                 )}
               </button>
 
               <p className="text-[10px] text-cream/50 mt-4 leading-relaxed text-center">
-                Pagamento posterior por MBWay ou transferência. Receberás todas as
-                instruções por email.
+                Pagamento seguro via Stripe. Cartão, Multibanco e códigos
+                promocionais aceites.
               </p>
             </div>
 

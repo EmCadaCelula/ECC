@@ -30,6 +30,13 @@ export const preorders = mysqlTable("preorders", {
   notes: text("notes"),
   total: int("total_cents").default(0).notNull(),
   status: mysqlEnum("status", ["pending", "confirmed", "cancelled"]).default("pending").notNull(),
+  /** Stripe Checkout Session id used to start payment. */
+  stripeSessionId: varchar("stripe_session_id", { length: 255 }),
+  /** Stripe PaymentIntent id once payment succeeds. */
+  stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 255 }),
+  /** Cached payment status for fast querying without hitting Stripe. */
+  paymentStatus: varchar("payment_status", { length: 32 }),
+  paidAt: timestamp("paid_at"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

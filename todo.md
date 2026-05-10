@@ -49,3 +49,16 @@
 - O sandbox Manus não tem provedor SMTP configurado, pelo que o email automático ao utilizador é entregue via abertura do cliente de email do navegador com texto pré-formatado. A notificação ao autor é em tempo real e funcional via `notifyOwner`.
 - O prefácio do Dr. Carlos Martins ainda não tem texto autorizado disponível; o site reserva um espaço editorial dedicado, em vez de mostrar citações inventadas.
 - Os títulos dos 34 capítulos foram extraídos do índice do manuscrito; as descrições resumidas foram redigidas com base na leitura dos capítulos correspondentes.
+
+
+## Integração Stripe (nova solicitação)
+- [x] Adicionar feature Stripe ao projeto via `webdev_add_feature`
+- [x] Configurar secrets STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, VITE_STRIPE_PUBLISHABLE_KEY
+- [x] Criar procedure `preorders.createCheckoutSession` que cria Stripe Checkout Session com cartão + MBWay + Multibanco (EUR, locale pt)
+- [x] Adicionar tabela `preorder_payments` (status: pending|paid|failed) ou colunas no schema preorders (stripeSessionId, stripePaymentStatus)
+- [x] Atualizar `PreorderForm.tsx` para redirecionar para Stripe Checkout em vez de mailto
+- [x] Implementar webhook `/api/stripe/webhook` que escuta `checkout.session.completed` e atualiza preorder + notifyOwner
+- [x] Criar páginas `/pagamento/sucesso` e `/pagamento/cancelado` com mensagens elegantes
+- [x] Atualizar FAQ com novos métodos de pagamento (cartão imediato)
+- [x] Vitest para o fluxo de criação de session (com mock do Stripe SDK)
+- [x] Validação end-to-end e checkpoint

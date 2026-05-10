@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE `preorders` ADD `stripe_session_id` varchar(255);\nALTER TABLE `preorders` ADD `stripe_payment_intent_id` varchar(255);\nALTER TABLE `preorders` ADD `payment_status` varchar(32);\nALTER TABLE `preorders` ADD `paid_at` timestamp NULL;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway06.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4S6Mb1BopibBGWz.54f7a36f5d07 --database dAeMYwbvatyGpHZ6hkPbkq --execute ALTER TABLE `preorders` ADD `stripe_session_id` varchar(255);\nALTER TABLE `preorders` ADD `stripe_payment_intent_id` varchar(255);\nALTER TABLE `preorders` ADD `payment_status` varchar(32);\nALTER TABLE `preorders` ADD `paid_at` timestamp NULL;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 2620
+}

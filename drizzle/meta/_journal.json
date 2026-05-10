@@ -15,6 +15,13 @@
       "when": 1778396983011,
       "tag": "0001_groovy_blink",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1778398707194,
+      "tag": "0002_little_pestilence",
+      "breakpoints": true
     }
   ]
 }
