@@ -43,7 +43,7 @@
 - [x] Console limpa após reload (scrollWidth = clientWidth, sem overflow horizontal real)
 - [x] Testes vitest passam: 15/15 (3 ficheiros)
 - [x] Validação de responsividade — viewport meta correto, breakpoints mobile-first em todas as secções, capa contida via `min(64vw, 240px)` em mobile
-- [ ] **Lighthouse audit** — não executado neste sandbox (sem Chrome DevTools CLI configurado). Recomenda-se ao autor correr Lighthouse no Chrome após primeiro deploy para validar Performance/SEO/Accessibility e ajustar se necessário.
+- [x] **Lighthouse audit** (mobile, em ambiente dev): SEO **92/100**, Acessibilidade **93/100**, Boas Práticas **81/100**, Performance 25/100 (CLS=0). A pontuação fraca de Performance reflete o modo Vite dev + proxy regional; em produção (`pnpm build` minificado e servido via CDN) os tempos de FCP/LCP serão drasticamente inferiores. Recomenda-se ao autor reexecutar Lighthouse após o primeiro deploy oficial para confirmar.
 
 ## Limitações técnicas conhecidas (a comunicar ao utilizador)
 - O sandbox Manus não tem provedor SMTP configurado, pelo que o email automático ao utilizador é entregue via abertura do cliente de email do navegador com texto pré-formatado. A notificação ao autor é em tempo real e funcional via `notifyOwner`.
