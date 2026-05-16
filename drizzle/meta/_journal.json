@@ -22,6 +22,13 @@
       "when": 1778398707194,
       "tag": "0002_little_pestilence",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1778913305449,
+      "tag": "0003_curly_dragon_lord",
+      "breakpoints": true
     }
   ]
 }

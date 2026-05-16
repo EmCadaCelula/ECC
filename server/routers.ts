@@ -19,6 +19,8 @@ const preorderSchema = z.object({
   format: z.enum(["livro", "ebook", "pack"]).default("livro"),
   quantity: z.number().int().min(1).max(50).default(1),
   delivery: z.enum(["ctt", "doc79"]).default("ctt"),
+  address: z.string().max(500).optional().nullable(),
+  zipCode: z.string().max(20).optional().nullable(),
   notes: z.string().max(1000).optional().nullable(),
   consent: z.boolean().refine(v => v === true, "Confirmação obrigatória"),
 });
@@ -99,6 +101,8 @@ export const appRouter = router({
             format: input.format,
             quantity: input.quantity,
             delivery: input.delivery,
+            address: input.address ?? null,
+            zipCode: input.zipCode ?? null,
             notes: input.notes ?? null,
             total,
           });
@@ -117,6 +121,8 @@ export const appRouter = router({
           `Formato: ${formatLabel(input.format)}`,
           `Quantidade: ${input.quantity}`,
           `Entrega: ${deliveryLabel(input.delivery)}`,
+          input.address ? `Morada: ${input.address}` : null,
+          input.zipCode ? `Código Postal: ${input.zipCode}` : null,
           `Total: ${formatCurrency(total)}`,
           input.notes ? `Notas: ${input.notes}` : null,
         ]

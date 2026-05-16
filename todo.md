@@ -62,3 +62,15 @@
 - [x] Atualizar FAQ com novos métodos de pagamento (cartão imediato)
 - [x] Vitest para o fluxo de criação de session (com mock do Stripe SDK)
 - [x] Validação end-to-end e checkpoint
+
+
+## Métodos de Pagamento Alternativos (nova solicitação)
+- [x] Mostrar preço riscado 14,99€ no resumo do formulário
+- [x] Adicionar campos de morada e CEP que aparecem apenas quando delivery=CTT
+- [x] Remover redirecionamento Stripe Checkout; manter pré-encomenda em BD
+- [x] Criar componente PaymentMethods com 3 opções: MBWay, transferência, cartão Revolut
+- [x] MBWay: ao clicar, mostrar "919 678 615" com instruções
+- [x] Transferência: ao clicar, mostrar "PT50356000019001800621338" com instruções
+- [x] Cartão Revolut: ao clicar, abrir link https://checkout.revolut.com/pay/64139b0b-5409-4651-9b56-e6bf3f11dbc5
+- [x] Mensagem comum em todos os métodos: "Por favor coloque o seu e-mail na referência de pagamento ou envie-nos o comprovativo por e-mail. Obrigado."
+- [x] Testes e validação

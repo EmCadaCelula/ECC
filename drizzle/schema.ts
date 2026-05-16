@@ -27,6 +27,8 @@ export const preorders = mysqlTable("preorders", {
   format: mysqlEnum("format", ["livro", "ebook", "pack"]).default("livro").notNull(),
   quantity: int("quantity").default(1).notNull(),
   delivery: mysqlEnum("delivery", ["ctt", "doc79"]).default("ctt").notNull(),
+  address: varchar("address", { length: 500 }),
+  zipCode: varchar("zip_code", { length: 20 }),
   notes: text("notes"),
   total: int("total_cents").default(0).notNull(),
   status: mysqlEnum("status", ["pending", "confirmed", "cancelled"]).default("pending").notNull(),
