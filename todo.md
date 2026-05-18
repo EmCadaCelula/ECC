@@ -74,3 +74,18 @@
 - [x] Cartão Revolut: ao clicar, abrir link https://checkout.revolut.com/pay/64139b0b-5409-4651-9b56-e6bf3f11dbc5
 - [x] Mensagem comum em todos os métodos: "Por favor coloque o seu e-mail na referência de pagamento ou envie-nos o comprovativo por e-mail. Obrigado."
 - [x] Testes e validação
+
+
+## Redesign Minimalista Branco (nova solicitação)
+- [x] Atualizar paleta de cores: branco puro com acentos quentes naturais (sépia/castanho)
+- [x] Redesenhar componentes com estilo Apple: rounded corners, hover suave, shadows elegantes
+- [x] Atualizar Hero com novo design minimalista (fundo branco, botões Apple)
+- [x] Atualizar Navigation com cores claras e botões Apple
+- [x] Atualizar PreorderForm com novo design
+- [x] Atualizar Footer, AboutBook, AboutAuthor, FAQ, Testimonials, etc.
+- [x] Criar sistema de classes CSS: btn-apple, btn-apple-primary, btn-apple-secondary, btn-apple-outline
+- [x] Substituir todas as cores antigas (bg-ink, text-cream, text-gold, etc.) por novas (bg-white, text-gray-900, text-warm, etc.)
+- [x] Validar build sem erros TypeScript: ✅ PASSOU
+- [x] Fazer commit no GitHub: ea38b70
+- [x] Fazer push para origin/main: ea38b70 enviado com sucesso
+- [ ] Criar preview visual do novo design
