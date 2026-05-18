@@ -26,7 +26,7 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contacto" className="relative pt-24 lg:pt-32 pb-10 border-t border-gold/10 bg-ink-deep/60">
+    <footer id="contacto" className="relative pt-24 lg:pt-32 pb-10 border-t border-warm/10 bg-gray-900/60">
       <div className="container max-w-6xl">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 mb-16">
           {/* Brand */}
@@ -37,33 +37,33 @@ export default function Footer() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-5"
           >
-            <p className="font-display text-2xl tracking-[0.2em] uppercase text-cream mb-4">
-              Em Cada <span className="text-gold">Célula</span>
+            <p className="font-display text-2xl tracking-[0.2em] uppercase text-gray-900 mb-4">
+              Em Cada <span className="text-warm">Célula</span>
             </p>
-            <p className="font-serif italic text-cream/75 leading-relaxed mb-6">
+            <p className="font-serif italic text-gray-900/75 leading-relaxed mb-6">
               "Nunca fui feito sozinho." — um livro de {BOOK.author} sobre presença,
               gratidão e as pessoas que ficam dentro de nós.
             </p>
 
-            <div className="space-y-3 text-sm text-cream/70">
+            <div className="space-y-3 text-sm text-gray-900/70">
               <a
                 href={`mailto:${BOOK.payment.email}`}
-                className="flex items-center gap-3 hover:text-gold transition-colors"
+                className="flex items-center gap-3 hover:text-warm transition-colors"
               >
-                <Mail size={14} className="text-gold" />
+                <Mail size={14} className="text-warm" />
                 {BOOK.payment.email}
               </a>
               <a
                 href={BOOK.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 hover:text-gold transition-colors"
+                className="flex items-center gap-3 hover:text-warm transition-colors"
               >
-                <Instagram size={14} className="text-gold" />
+                <Instagram size={14} className="text-warm" />
                 {BOOK.social.instagramHandle}
               </a>
               <p className="flex items-center gap-3">
-                <MapPin size={14} className="text-gold" />
+                <MapPin size={14} className="text-warm" />
                 Lançamento: DOC 79 Wine Bar, Romil
               </p>
             </div>
@@ -78,12 +78,12 @@ export default function Footer() {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="lg:col-span-7"
           >
-            <p className="text-xs tracking-[0.4em] uppercase text-gold mb-3">
+            <p className="text-xs tracking-[0.4em] uppercase text-warm mb-3">
               Escreve-nos
             </p>
-            <h3 className="font-serif text-2xl lg:text-3xl text-cream mb-6">
+            <h3 className="font-serif text-2xl lg:text-3xl text-gray-900 mb-6">
               Uma pergunta, uma palavra,{" "}
-              <span className="italic text-gold-gradient">um abraço</span>
+              <span className="italic text-warm-gradient">um abraço</span>
             </h3>
 
             <div className="grid sm:grid-cols-2 gap-3 mb-3">
@@ -114,7 +114,7 @@ export default function Footer() {
             <button
               type="submit"
               disabled={send.isPending}
-              className="flex items-center gap-2 px-6 py-3 border border-gold/40 text-gold hover:bg-gold hover:text-ink-deep transition-all rounded-sm text-sm tracking-wider uppercase disabled:opacity-60"
+              className="flex items-center gap-2 px-6 py-3 border border-warm/40 text-warm hover:bg-warm hover:text-ink-deep transition-all rounded-sm text-sm tracking-wider uppercase disabled:opacity-60"
             >
               {send.isPending ? (
                 <Loader2 size={14} className="animate-spin" />
@@ -126,9 +126,9 @@ export default function Footer() {
           </motion.form>
         </div>
 
-        <div className="gold-divider mb-8" />
+        <div className="warm-divider mb-8" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-900/50">
           <p>© {new Date().getFullYear()} {BOOK.author} · Em Cada Célula</p>
           <p className="tracking-wider">
             Site editorial · Desenvolvido com cuidado para 24 de julho de 2026

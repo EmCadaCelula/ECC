@@ -64,22 +64,22 @@ export default function PaymentMethods({ onReset }: PaymentMethodsProps) {
             onClick={() => handlePaymentMethodClick(method)}
             className={`p-6 rounded-sm border-2 transition-all text-left ${
               selectedPaymentMethod === method.id
-                ? "border-gold bg-gold/10"
-                : "border-gold/20 bg-ink-deep/40 hover:border-gold/40"
+                ? "border-warm bg-warm/10"
+                : "border-warm/20 bg-gray-900/40 hover:border-warm/40"
             }`}
           >
             <div className="flex items-start justify-between">
               <div className="flex items-start gap-4">
                 <span className="text-3xl">{method.icon}</span>
                 <div>
-                  <h3 className="font-display text-gold tracking-[0.25em] uppercase text-sm mb-2">
+                  <h3 className="font-display text-warm tracking-[0.25em] uppercase text-sm mb-2">
                     {method.label}
                   </h3>
-                  <p className="text-cream/75 text-sm leading-relaxed mb-3">
+                  <p className="text-gray-900/75 text-sm leading-relaxed mb-3">
                     {method.instruction}
                   </p>
                   <div className="flex items-center gap-2">
-                    <code className="bg-ink-deep/60 px-3 py-2 rounded text-cream text-sm font-mono">
+                    <code className="bg-gray-900/60 px-3 py-2 rounded text-gray-900 text-sm font-mono">
                       {method.value}
                     </code>
                     {!method.isLink && (
@@ -89,13 +89,13 @@ export default function PaymentMethods({ onReset }: PaymentMethodsProps) {
                           navigator.clipboard?.writeText(method.value);
                           toast.success("Copiado!");
                         }}
-                        className="p-2 hover:bg-gold/20 rounded transition-colors"
+                        className="p-2 hover:bg-warm/20 rounded transition-colors"
                         title="Copiar"
                       >
-                        <Copy size={16} className="text-gold" />
+                        <Copy size={16} className="text-warm" />
                       </button>
                     )}
-                    {method.isLink && <ExternalLink size={16} className="text-gold" />}
+                    {method.isLink && <ExternalLink size={16} className="text-warm" />}
                   </div>
                 </div>
               </div>
@@ -108,10 +108,10 @@ export default function PaymentMethods({ onReset }: PaymentMethodsProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
-        className="bg-sepia/15 border border-sepia/30 p-6 rounded-sm mb-8"
+        className="bg-warm-100/15 border border-sepia/30 p-6 rounded-sm mb-8"
       >
-        <p className="text-cream/80 text-sm leading-relaxed font-serif">
-          <strong className="text-cream">
+        <p className="text-gray-900/80 text-sm leading-relaxed font-serif">
+          <strong className="text-gray-900">
             Por favor coloque o seu e-mail na referência de pagamento ou envie-nos o
             comprovativo por e-mail.
             <br />
@@ -120,15 +120,15 @@ export default function PaymentMethods({ onReset }: PaymentMethodsProps) {
         </p>
       </motion.div>
 
-      <div className="text-center text-cream/60 text-sm">
+      <div className="text-center text-gray-900/60 text-sm">
         <p className="mb-2">
           Contacto:{" "}
-          <a href={`mailto:${BOOK.payment.email}`} className="text-gold hover:underline">
+          <a href={`mailto:${BOOK.payment.email}`} className="text-warm hover:underline">
             {BOOK.payment.email}
           </a>
         </p>
         {onReset && (
-          <button onClick={onReset} className="text-gold hover:underline">
+          <button onClick={onReset} className="text-warm hover:underline">
             Voltar ao formulário
           </button>
         )}

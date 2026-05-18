@@ -17,7 +17,7 @@ export default function Navigation() {
   const bg = useTransform(
     scrollY,
     [0, 120],
-    ["oklch(0.105 0.012 225 / 0)", "oklch(0.085 0.015 230 / 0.85)"],
+    ["oklch(0.99 0.001 0 / 0)", "oklch(0.99 0.001 0 / 0.9)"],
   );
   const borderOpacity = useTransform(scrollY, [0, 120], [0, 1]);
 
@@ -34,7 +34,7 @@ export default function Navigation() {
     >
       <motion.div
         style={{ opacity: borderOpacity }}
-        className="absolute bottom-0 left-0 right-0 h-px gold-divider"
+        className="absolute bottom-0 left-0 right-0 h-px warm-divider"
       />
       <div className="container flex items-center justify-between py-4 lg:py-5">
         <a
@@ -43,9 +43,9 @@ export default function Navigation() {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="font-display text-base lg:text-lg tracking-[0.2em] text-cream hover:text-gold transition-colors uppercase"
+          className="font-display text-base lg:text-lg tracking-[0.2em] text-gray-900 hover:text-warm transition-colors uppercase"
         >
-          Em Cada <span className="text-gold">Célula</span>
+          Em Cada <span className="text-warm">Célula</span>
         </a>
 
         <ul className="hidden lg:flex items-center gap-8">
@@ -53,10 +53,10 @@ export default function Navigation() {
             <li key={link.href}>
               <button
                 onClick={() => handleClick(link.href)}
-                className={`text-sm tracking-wider transition-all hover:text-gold ${
+                className={`text-sm tracking-wider transition-all hover:text-warm ${
                   link.highlight
-                    ? "px-5 py-2 border border-gold/40 text-gold rounded-sm hover:bg-gold hover:text-ink-deep"
-                    : "text-cream/80"
+                    ? "px-5 py-2 border border-warm/30 text-warm rounded-lg hover:bg-warm hover:text-white btn-apple-primary"
+                    : "text-gray-600"
                 }`}
               >
                 {link.label}
@@ -68,7 +68,7 @@ export default function Navigation() {
         <button
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           onClick={() => setOpen(o => !o)}
-          className="lg:hidden text-cream p-2"
+          className="lg:hidden text-gray-900 p-2"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -78,7 +78,7 @@ export default function Navigation() {
         initial={false}
         animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="lg:hidden overflow-hidden bg-ink-deep/95 backdrop-blur-md"
+        className="lg:hidden overflow-hidden bg-gray-900/95 backdrop-blur-md"
       >
         <ul className="container py-6 flex flex-col gap-4">
           {NAV_LINKS.map(link => (
@@ -86,7 +86,7 @@ export default function Navigation() {
               <button
                 onClick={() => handleClick(link.href)}
                 className={`block w-full text-left py-2 text-base tracking-wide transition-colors ${
-                  link.highlight ? "text-gold font-medium" : "text-cream/85 hover:text-gold"
+                  link.highlight ? "text-warm font-medium" : "text-gray-900/85 hover:text-warm"
                 }`}
               >
                 {link.label}

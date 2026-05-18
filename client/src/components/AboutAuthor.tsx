@@ -79,16 +79,16 @@ export default function AboutAuthor() {
               </svg>
 
               {/* Frame */}
-              <div className="absolute inset-0 border border-gold/30 pointer-events-none" />
-              <div className="absolute -top-2 -right-2 w-16 h-16 border-t border-r border-gold/50" />
-              <div className="absolute -bottom-2 -left-2 w-16 h-16 border-b border-l border-gold/50" />
+              <div className="absolute inset-0 border border-warm/30 pointer-events-none" />
+              <div className="absolute -top-2 -right-2 w-16 h-16 border-t border-r border-warm/50" />
+              <div className="absolute -bottom-2 -left-2 w-16 h-16 border-b border-l border-warm/50" />
 
               {/* Caption strip */}
-              <div className="absolute bottom-0 inset-x-0 bg-ink-deep/80 backdrop-blur-sm border-t border-gold/20 px-4 py-3">
-                <p className="font-display text-sm text-cream tracking-[0.25em] uppercase">
+              <div className="absolute bottom-0 inset-x-0 bg-gray-900/80 backdrop-blur-sm border-t border-warm/20 px-4 py-3">
+                <p className="font-display text-sm text-gray-900 tracking-[0.25em] uppercase">
                   {BOOK.author}
                 </p>
-                <p className="text-[10px] tracking-wider text-sepia uppercase mt-1">
+                <p className="text-[10px] tracking-wider text-warm uppercase mt-1">
                   Romil · Portugal · 2026
                 </p>
               </div>
@@ -103,14 +103,14 @@ export default function AboutAuthor() {
             transition={{ duration: 0.9, delay: 0.2 }}
             className="lg:col-span-7"
           >
-            <p className="text-xs lg:text-sm tracking-[0.4em] uppercase text-gold mb-4">
+            <p className="text-xs lg:text-sm tracking-[0.4em] uppercase text-warm mb-4">
               Sobre o autor
             </p>
-            <h2 className="font-serif text-4xl lg:text-5xl text-cream mb-6">
-              Filipe <span className="italic text-gold-gradient">Febras</span>
+            <h2 className="font-serif text-4xl lg:text-5xl text-gray-900 mb-6">
+              Filipe <span className="italic text-warm-gradient">Febras</span>
             </h2>
 
-            <div className="space-y-5 font-serif text-base lg:text-lg text-cream/85 leading-[1.85]">
+            <div className="space-y-5 font-serif text-base lg:text-lg text-gray-900/85 leading-[1.85]">
               <p>
                 Nascido em Romil em 1976, Filipe Febras cresceu entre os corredores
                 da Drogaria do avô Sebastião e os ensaios da CdR — a coletividade
@@ -134,7 +134,7 @@ export default function AboutAuthor() {
                 href={BOOK.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3 border border-gold/30 text-cream/80 hover:text-gold hover:border-gold transition-all rounded-sm text-sm"
+                className="flex items-center gap-2 px-5 py-3 border border-warm/30 text-gray-900/80 hover:text-warm hover:border-warm transition-all rounded-sm text-sm"
               >
                 <Instagram size={16} />
                 {BOOK.social.instagramHandle}
@@ -143,7 +143,7 @@ export default function AboutAuthor() {
                 href="https://facebook.com/EmCadaCelula"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3 border border-gold/30 text-cream/80 hover:text-gold hover:border-gold transition-all rounded-sm text-sm"
+                className="flex items-center gap-2 px-5 py-3 border border-warm/30 text-gray-900/80 hover:text-warm hover:border-warm transition-all rounded-sm text-sm"
               >
                 <Facebook size={16} />
                 Facebook

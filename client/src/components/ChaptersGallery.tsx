@@ -32,7 +32,7 @@ export default function ChaptersGallery() {
   return (
     <section
       id="capitulos"
-      className="relative py-24 lg:py-36 bg-ink-deep/30"
+      className="relative py-24 lg:py-36 bg-gray-900/30"
     >
       <div className="container max-w-7xl">
         <motion.div
@@ -42,13 +42,13 @@ export default function ChaptersGallery() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <p className="text-xs lg:text-sm tracking-[0.4em] uppercase text-gold mb-4">
+          <p className="text-xs lg:text-sm tracking-[0.4em] uppercase text-warm mb-4">
             34 capítulos
           </p>
-          <h2 className="font-serif text-4xl lg:text-6xl text-cream mb-4">
-            A vida em <span className="italic text-gold-gradient">fotogramas</span>
+          <h2 className="font-serif text-4xl lg:text-6xl text-gray-900 mb-4">
+            A vida em <span className="italic text-warm-gradient">fotogramas</span>
           </h2>
-          <p className="text-cream/70 max-w-2xl mx-auto font-serif text-lg">
+          <p className="text-gray-900/70 max-w-2xl mx-auto font-serif text-lg">
             Cada janela é um capítulo. Em breve, cada uma terá o seu próprio vídeo.
             Por agora, abre para ver a sinopse.
           </p>
@@ -62,8 +62,8 @@ export default function ChaptersGallery() {
               onClick={() => setFilter(era)}
               className={`px-4 py-2 text-xs lg:text-sm tracking-wider rounded-sm transition-all ${
                 filter === era
-                  ? "bg-gold text-ink-deep font-medium"
-                  : "border border-cream/15 text-cream/70 hover:border-gold/40 hover:text-gold"
+                  ? "bg-warm text-ink-deep font-medium"
+                  : "border border-cream/15 text-gray-900/70 hover:border-warm/40 hover:text-warm"
               }`}
             >
               {era}
@@ -86,7 +86,7 @@ export default function ChaptersGallery() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4, delay: (i % 10) * 0.03 }}
                 onClick={() => setActive(ch)}
-                className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-gradient-to-br from-petrol/40 via-card/60 to-ink-deep/80 border border-cream/8 hover:border-gold/40 transition-all text-left"
+                className="group relative aspect-[3/4] overflow-hidden rounded-sm bg-gradient-to-br from-petrol/40 via-card/60 to-ink-deep/80 border border-cream/8 hover:border-warm/40 transition-all text-left"
               >
                 {/* Cinematic backdrop */}
                 <div
@@ -104,12 +104,12 @@ export default function ChaptersGallery() {
                   }}
                 />
                 {/* Film strip top/bottom */}
-                <div className="absolute top-0 inset-x-0 h-3 flex justify-around items-center bg-ink-deep/60 z-10">
+                <div className="absolute top-0 inset-x-0 h-3 flex justify-around items-center bg-gray-900/60 z-10">
                   {Array.from({ length: 6 }).map((_, k) => (
                     <span key={k} className="w-1.5 h-1.5 rounded-[1px] bg-cream/15" />
                   ))}
                 </div>
-                <div className="absolute bottom-0 inset-x-0 h-3 flex justify-around items-center bg-ink-deep/60 z-10">
+                <div className="absolute bottom-0 inset-x-0 h-3 flex justify-around items-center bg-gray-900/60 z-10">
                   {Array.from({ length: 6 }).map((_, k) => (
                     <span key={k} className="w-1.5 h-1.5 rounded-[1px] bg-cream/15" />
                   ))}
@@ -118,26 +118,26 @@ export default function ChaptersGallery() {
                 {/* Content */}
                 <div className="relative h-full flex flex-col justify-between p-4 lg:p-5 z-20">
                   <div className="flex items-start justify-between">
-                    <span className="font-display text-2xl lg:text-3xl text-gold-gradient leading-none">
+                    <span className="font-display text-2xl lg:text-3xl text-warm-gradient leading-none">
                       {ch.number.toString().padStart(2, "0")}
                     </span>
                     <Film
                       size={14}
-                      className="text-cream/30 group-hover:text-gold transition-colors"
+                      className="text-gray-900/30 group-hover:text-warm transition-colors"
                     />
                   </div>
                   <div>
-                    <h3 className="font-serif text-sm lg:text-base text-cream leading-tight mb-1 group-hover:text-gold transition-colors">
+                    <h3 className="font-serif text-sm lg:text-base text-gray-900 leading-tight mb-1 group-hover:text-warm transition-colors">
                       {ch.title}
                     </h3>
-                    <p className="text-[10px] lg:text-xs tracking-wider text-sepia uppercase">
+                    <p className="text-[10px] lg:text-xs tracking-wider text-warm uppercase">
                       {ch.era}
                     </p>
                   </div>
                 </div>
 
                 {/* "Em breve" tag for video */}
-                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 px-3 py-1 bg-ink-deep/80 backdrop-blur-sm border border-gold/30 text-gold text-[10px] tracking-[0.2em] uppercase rounded-sm">
+                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 px-3 py-1 bg-gray-900/80 backdrop-blur-sm border border-warm/30 text-warm text-[10px] tracking-[0.2em] uppercase rounded-sm">
                   Ler sinopse
                 </span>
               </motion.button>
@@ -155,7 +155,7 @@ export default function ChaptersGallery() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={() => setActive(null)}
-            className="fixed inset-0 z-[100] bg-ink-deep/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-gray-900/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
           >
             <motion.article
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -163,36 +163,36 @@ export default function ChaptersGallery() {
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               onClick={e => e.stopPropagation()}
-              className="relative max-w-2xl w-full bg-card border border-gold/20 p-8 lg:p-12 rounded-sm my-8"
+              className="relative max-w-2xl w-full bg-card border border-warm/20 p-8 lg:p-12 rounded-sm my-8"
             >
               <button
                 onClick={() => setActive(null)}
                 aria-label="Fechar"
-                className="absolute top-4 right-4 p-2 text-cream/60 hover:text-gold transition-colors"
+                className="absolute top-4 right-4 p-2 text-gray-900/60 hover:text-warm transition-colors"
               >
                 <X size={20} />
               </button>
-              <p className="text-xs tracking-[0.4em] uppercase text-gold mb-3">
+              <p className="text-xs tracking-[0.4em] uppercase text-warm mb-3">
                 Capítulo {active.number.toString().padStart(2, "0")} · {active.era}
               </p>
-              <h3 className="font-serif text-3xl lg:text-4xl text-cream mb-3 leading-tight">
+              <h3 className="font-serif text-3xl lg:text-4xl text-gray-900 mb-3 leading-tight">
                 {active.title}
               </h3>
-              <p className="font-serif italic text-lg text-sepia mb-6">
+              <p className="font-serif italic text-lg text-warm mb-6">
                 {active.subtitle}
               </p>
-              <div className="gold-divider mb-6 max-w-[120px]" />
-              <p className="font-serif text-base lg:text-lg text-cream/85 leading-relaxed">
+              <div className="warm-divider mb-6 max-w-[120px]" />
+              <p className="font-serif text-base lg:text-lg text-gray-900/85 leading-relaxed">
                 {active.summary}
               </p>
               <div className="mt-8 pt-6 border-t border-cream/10 flex items-center justify-between">
-                <p className="text-xs tracking-wider uppercase text-cream/50">
+                <p className="text-xs tracking-wider uppercase text-gray-900/50">
                   Excerto
                 </p>
                 <a
                   href="#pre-encomenda"
                   onClick={() => setActive(null)}
-                  className="text-sm text-gold hover:underline tracking-wider uppercase"
+                  className="text-sm text-warm hover:underline tracking-wider uppercase"
                 >
                   Pré-encomendar →
                 </a>

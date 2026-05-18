@@ -77,18 +77,18 @@ export default function PreorderForm() {
   // Se já foi submetido, mostrar métodos de pagamento
   if (submitted) {
     return (
-      <section className="py-20 px-4 bg-ink-deep">
+      <section className="py-20 px-4 bg-white">
         <div className="container max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
-            <Check className="w-16 h-16 text-gold mx-auto mb-4" />
-            <h2 className="font-serif text-3xl lg:text-4xl text-cream mb-4">
+            <Check className="w-16 h-16 text-warm mx-auto mb-4" />
+            <h2 className="font-serif text-3xl lg:text-4xl text-gray-900 mb-4">
               Pré-encomenda registada!
             </h2>
-            <p className="text-cream/80 font-serif text-lg">
+            <p className="text-gray-700 font-serif text-lg">
               Agora escolhe o método de pagamento para completar a tua encomenda.
             </p>
           </motion.div>
@@ -114,17 +114,17 @@ export default function PreorderForm() {
   }
 
   return (
-    <section id="pre-encomenda" className="py-20 px-4 bg-ink-deep">
+    <section id="pre-encomenda" className="py-20 px-4 bg-gray-900">
       <div className="container max-w-5xl">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-serif text-4xl lg:text-5xl text-cream mb-4 text-center"
+          className="font-serif text-4xl lg:text-5xl text-gray-900 mb-4 text-center"
         >
           Pré-encomenda
         </motion.h2>
-        <p className="text-center text-cream/70 font-serif text-lg mb-12">
+        <p className="text-center text-gray-900/70 font-serif text-lg mb-12">
           Garante a tua cópia antes do lançamento oficial.
         </p>
 
@@ -245,7 +245,7 @@ export default function PreorderForm() {
               />
             </Field>
 
-            <label className="flex items-start gap-3 text-sm text-cream/75 cursor-pointer">
+            <label className="flex items-start gap-3 text-sm text-gray-900/75 cursor-pointer">
               <input
                 type="checkbox"
                 checked={consent}
@@ -262,8 +262,8 @@ export default function PreorderForm() {
 
           {/* Right: summary */}
           <aside className="lg:col-span-2 lg:sticky lg:top-28 self-start">
-            <div className="bg-ink-deep/60 border border-gold/20 p-6 rounded-sm">
-              <h3 className="font-display text-gold tracking-[0.25em] uppercase text-xs mb-4">
+            <div className="bg-gray-900/60 border border-warm/20 p-6 rounded-sm">
+              <h3 className="font-display text-warm tracking-[0.25em] uppercase text-xs mb-4">
                 Resumo
               </h3>
               <dl className="space-y-3 text-sm">
@@ -272,12 +272,12 @@ export default function PreorderForm() {
                 
                 {/* Preço com riscado */}
                 <div className="flex items-baseline justify-between gap-3 py-2">
-                  <dt className="text-cream/60 text-xs tracking-wider uppercase">Preço unitário</dt>
+                  <dt className="text-gray-900/60 text-xs tracking-wider uppercase">Preço unitário</dt>
                   <dd className="flex items-center gap-2">
-                    <span className="line-through text-cream/50 text-sm">
+                    <span className="line-through text-gray-900/50 text-sm">
                       {eur(FORMATS.find(f => f.id === format)!.originalPrice)}
                     </span>
-                    <span className="font-display text-gold">
+                    <span className="font-display text-warm">
                       {eur(FORMATS.find(f => f.id === format)!.price)}
                     </span>
                   </dd>
@@ -295,19 +295,19 @@ export default function PreorderForm() {
                       : "Gratuito"
                   }
                 />
-                <div className="pt-3 mt-3 border-t border-gold/20 flex items-baseline justify-between">
-                  <span className="font-display text-gold text-xs tracking-[0.25em] uppercase">
+                <div className="pt-3 mt-3 border-t border-warm/20 flex items-baseline justify-between">
+                  <span className="font-display text-warm text-xs tracking-[0.25em] uppercase">
                     Total
                   </span>
-                  <span className="font-display text-2xl lg:text-3xl text-gold-gradient">
+                  <span className="font-display text-2xl lg:text-3xl text-warm-gradient">
                     {eur(total)}
                   </span>
                 </div>
               </dl>
 
               {delivery === "doc79" && (
-                <div className="mt-5 pt-5 border-t border-cream/10 text-xs text-cream/70 leading-relaxed">
-                  <p className="flex items-center gap-2 text-gold mb-2">
+                <div className="mt-5 pt-5 border-t border-cream/10 text-xs text-gray-900/70 leading-relaxed">
+                  <p className="flex items-center gap-2 text-warm mb-2">
                     <MapPin size={14} />
                     Levantamento gratuito
                   </p>
@@ -321,7 +321,7 @@ export default function PreorderForm() {
               <button
                 type="submit"
                 disabled={create.isPending}
-                className="mt-6 w-full flex items-center justify-center gap-2 bg-gold hover:bg-gold-soft text-ink-deep font-medium tracking-wider uppercase text-sm py-4 rounded-sm transition-all glow-gold disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-6 w-full flex items-center justify-center gap-2 bg-warm hover:bg-warm-soft text-ink-deep font-medium tracking-wider uppercase text-sm py-4 rounded-sm transition-all glow-warm disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {create.isPending ? (
                   <>
@@ -336,13 +336,13 @@ export default function PreorderForm() {
                 )}
               </button>
 
-              <p className="text-[10px] text-cream/50 mt-4 leading-relaxed text-center">
+              <p className="text-[10px] text-gray-900/50 mt-4 leading-relaxed text-center">
                 Após a pré-encomenda, escolherás o método de pagamento que preferires.
               </p>
             </div>
 
-            <div className="mt-4 flex items-start gap-2 text-xs text-cream/60 leading-relaxed">
-              <Mail size={12} className="text-gold mt-0.5 flex-shrink-0" />
+            <div className="mt-4 flex items-start gap-2 text-xs text-gray-900/60 leading-relaxed">
+              <Mail size={12} className="text-warm mt-0.5 flex-shrink-0" />
               <span>
                 A tua pré-encomenda notifica o autor em tempo real. Receberás
                 instruções de pagamento de imediato.
@@ -388,7 +388,7 @@ function Field({
     <label className="block">
       <span
         className={`block text-xs tracking-[0.25em] uppercase mb-2 ${
-          required ? "text-gold" : "text-cream/60"
+          required ? "text-warm" : "text-gray-900/60"
         }`}
       >
         {label}
@@ -401,8 +401,8 @@ function Field({
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="text-cream/60 text-xs tracking-wider uppercase">{k}</dt>
-      <dd className="text-cream font-serif">{v}</dd>
+      <dt className="text-gray-900/60 text-xs tracking-wider uppercase">{k}</dt>
+      <dd className="text-gray-900 font-serif">{v}</dd>
     </div>
   );
 }

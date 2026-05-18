@@ -50,17 +50,17 @@ export default function Hero() {
       ref={ref}
       className="relative min-h-[100svh] flex items-center overflow-hidden vignette pt-24 lg:pt-0"
     >
-      {/* Cinematic ambient backdrop */}
+      {/* Minimalist light backdrop */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-petrol/30 via-transparent to-sepia/15" />
+        <div className="absolute inset-0 bg-gradient-to-br from-warm-50/40 via-transparent to-warm-100/20" />
         <motion.div
           aria-hidden
           className="absolute -top-40 -right-40 w-[60vw] h-[60vw] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, oklch(0.78 0.13 78 / 0.18), transparent 70%)",
+              "radial-gradient(circle, oklch(0.75 0.045 45 / 0.12), transparent 70%)",
           }}
-          animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.6, 0.4] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
@@ -68,29 +68,29 @@ export default function Hero() {
           className="absolute -bottom-40 -left-40 w-[55vw] h-[55vw] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, oklch(0.28 0.045 220 / 0.45), transparent 70%)",
+              "radial-gradient(circle, oklch(0.92 0.025 40 / 0.2), transparent 70%)",
           }}
-          animate={{ scale: [1.1, 1, 1.1], opacity: [0.7, 0.5, 0.7] }}
+          animate={{ scale: [1.1, 1, 1.1], opacity: [0.3, 0.2, 0.3] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
         {/* Floating particles */}
-        {Array.from({ length: 18 }).map((_, i) => (
+        {Array.from({ length: 12 }).map((_, i) => (
           <motion.span
             key={i}
             aria-hidden
-            className="absolute w-1 h-1 rounded-full bg-gold/40"
+            className="absolute w-0.5 h-0.5 rounded-full bg-warm/20"
             style={{
               top: `${(i * 53) % 100}%`,
               left: `${(i * 37) % 100}%`,
             }}
             animate={{
-              y: [0, -40, 0],
-              opacity: [0.1, 0.6, 0.1],
+              y: [0, -30, 0],
+              opacity: [0.05, 0.3, 0.05],
             }}
             transition={{
-              duration: 6 + (i % 5),
+              duration: 8 + (i % 5),
               repeat: Infinity,
-              delay: i * 0.3,
+              delay: i * 0.4,
               ease: "easeInOut",
             }}
           />
@@ -104,7 +104,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-xs lg:text-sm tracking-[0.4em] uppercase text-gold mb-6"
+            className="text-xs lg:text-sm tracking-[0.4em] uppercase text-warm mb-6"
           >
             Lançamento · {BOOK.releaseLabel}
           </motion.p>
@@ -113,17 +113,17 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.15 }}
-            className="font-serif text-4xl sm:text-6xl lg:text-7xl xl:text-8xl text-cream leading-[0.95] mb-6"
+            className="font-serif text-4xl sm:text-6xl lg:text-7xl xl:text-8xl text-gray-900 leading-[0.95] mb-6"
           >
             Em Cada{" "}
-            <span className="italic text-gold-gradient">Célula</span>
+            <span className="italic text-warm-gradient">Célula</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.4 }}
-            className="text-base lg:text-xl text-cream/80 font-serif italic leading-relaxed max-w-xl mx-auto lg:mx-0 mb-3"
+            className="text-base lg:text-xl text-gray-700 font-serif italic leading-relaxed max-w-xl mx-auto lg:mx-0 mb-3"
           >
             "Cada uma das minhas células tem um pouco de todas as pessoas
             que partilharam a minha vida. Não é metáfora. É descrição."
@@ -132,7 +132,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.7 }}
-            className="text-sm tracking-[0.25em] uppercase text-sepia mb-10"
+            className="text-sm tracking-[0.25em] uppercase text-warm mb-10"
           >
             — Um livro de {BOOK.author}
           </motion.p>
@@ -145,17 +145,16 @@ export default function Hero() {
           >
             <button
               onClick={scrollToPreorder}
-              className="group relative px-8 py-4 bg-gold text-ink-deep font-medium tracking-wider uppercase text-sm rounded-sm overflow-hidden glow-gold transition-transform hover:scale-[1.02]"
+              className="btn-apple-primary"
             >
-              <span className="relative z-10 flex items-center gap-2">
+              <span className="flex items-center gap-2">
                 <BookOpen size={16} />
                 Pré-encomendar agora
               </span>
-              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-cream/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
             </button>
             <button
               onClick={scrollToAbout}
-              className="px-6 py-4 text-cream/80 hover:text-gold text-sm tracking-wider uppercase border-b border-cream/20 hover:border-gold transition-all"
+              className="btn-apple-outline"
             >
               Descobrir o livro
             </button>
@@ -184,7 +183,7 @@ export default function Hero() {
               style={{
                 transformStyle: "preserve-3d",
                 boxShadow:
-                  "0 60px 120px -20px oklch(0.085 0.015 230 / 0.9), 0 0 60px oklch(0.78 0.13 78 / 0.15)",
+                  "0 20px 60px -15px oklch(0 0 0 / 0.15), 0 0 40px oklch(0.55 0.065 50 / 0.08)",
               }}
             >
               <img
@@ -199,14 +198,14 @@ export default function Hero() {
               />
               {/* Title overlay on cover */}
               <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 lg:p-10">
-                <p className="font-display text-cream text-xl sm:text-2xl lg:text-3xl tracking-[0.15em] uppercase drop-shadow-2xl">
+                <p className="font-display text-white text-xl sm:text-2xl lg:text-3xl tracking-[0.15em] uppercase drop-shadow-2xl">
                   Em Cada
                 </p>
-                <p className="font-serif italic text-cream text-3xl sm:text-4xl lg:text-5xl drop-shadow-2xl mt-1">
+                <p className="font-serif italic text-white text-3xl sm:text-4xl lg:text-5xl drop-shadow-2xl mt-1">
                   Célula
                 </p>
-                <div className="gold-divider my-3 w-24" />
-                <p className="font-sans text-cream/90 text-xs sm:text-sm tracking-[0.3em] uppercase drop-shadow-lg">
+                <div className="warm-divider my-3 w-24" />
+                <p className="font-sans text-white/90 text-xs sm:text-sm tracking-[0.3em] uppercase drop-shadow-lg">
                   {BOOK.author}
                 </p>
               </div>
@@ -232,10 +231,10 @@ export default function Hero() {
               <div
                 aria-hidden
                 className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(135deg, oklch(0.93 0.025 80 / 0.18) 0%, transparent 40%, transparent 60%, oklch(0.085 0.015 230 / 0.25) 100%)",
-                }}
+              style={{
+                background:
+                  "linear-gradient(135deg, oklch(0.99 0.001 0 / 0.15) 0%, transparent 40%, transparent 60%, oklch(0.15 0.01 0 / 0.1) 100%)",
+              }}
               />
             </div>
 
@@ -244,7 +243,7 @@ export default function Hero() {
               aria-hidden
               className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-[80%] h-12 rounded-full blur-2xl"
               style={{
-                background: "oklch(0.085 0.015 230 / 0.6)",
+                background: "oklch(0 0 0 / 0.08)",
               }}
             />
           </motion.div>
@@ -258,7 +257,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-cream/60 hover:text-gold transition-colors hidden md:block"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-gray-400 hover:text-warm transition-colors hidden md:block"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

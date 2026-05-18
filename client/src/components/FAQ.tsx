@@ -54,10 +54,10 @@ export default function FAQ() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 lg:mb-16"
         >
-          <p className="text-xs lg:text-sm tracking-[0.4em] uppercase text-gold mb-4">
+          <p className="text-xs lg:text-sm tracking-[0.4em] uppercase text-warm mb-4">
             Perguntas frequentes
           </p>
-          <h2 className="font-serif text-4xl lg:text-5xl text-cream">
+          <h2 className="font-serif text-4xl lg:text-5xl text-gray-900">
             FAQ
           </h2>
         </motion.div>
@@ -70,20 +70,20 @@ export default function FAQ() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.04 }}
-              className="border border-cream/10 hover:border-gold/30 rounded-sm bg-card/30 backdrop-blur-sm transition-colors"
+              className="border border-cream/10 hover:border-warm/30 rounded-sm bg-card/30 backdrop-blur-sm transition-colors"
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
                 className="w-full flex items-center justify-between gap-4 p-5 lg:p-6 text-left"
                 aria-expanded={open === i}
               >
-                <span className="font-serif text-base lg:text-lg text-cream">
+                <span className="font-serif text-base lg:text-lg text-gray-900">
                   {item.q}
                 </span>
                 <motion.span
                   animate={{ rotate: open === i ? 45 : 0 }}
                   transition={{ duration: 0.3 }}
-                  className="flex-shrink-0 w-8 h-8 rounded-full border border-gold/40 flex items-center justify-center text-gold"
+                  className="flex-shrink-0 w-8 h-8 rounded-full border border-warm/40 flex items-center justify-center text-warm"
                 >
                   <Plus size={16} />
                 </motion.span>
@@ -97,7 +97,7 @@ export default function FAQ() {
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="px-5 lg:px-6 pb-6 font-serif text-cream/80 leading-relaxed">
+                    <p className="px-5 lg:px-6 pb-6 font-serif text-gray-900/80 leading-relaxed">
                       {item.a}
                     </p>
                   </motion.div>
